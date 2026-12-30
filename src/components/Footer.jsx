@@ -1,52 +1,30 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 const CONTACT_EMAIL = 'safetymens98@gmail.com'
-const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`
+const FORMSUBMIT_ACTION = `https://formsubmit.co/${CONTACT_EMAIL}`
 
 export default function Footer() {
-  const [form, setForm] = useState({ name: '', email: '', message: '', honey: '' })
-  const [status, setStatus] = useState('idle') // 'idle' | 'submitting' | 'success' | 'error'
-  const [feedback, setFeedback] = useState('')
+  const [form, setForm] = useState({ name: '', email: '', message: '' })
+  const [submitting, setSubmitting] = useState(false)
+  const [sent, setSent] = useState(() => {
+    if (typeof window === 'undefined') return false
+    return new URLSearchParams(window.location.search).get('sent') === '1'
+  })
 
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    if (form.honey) return
+  const nextUrl =
+    typeof window !== 'undefined'
+      ? `${window.location.origin}/?sent=1#contact`
+      : 'https://jms-data-analyst.vercel.app/?sent=1#contact'
 
-    setStatus('submitting')
-    setFeedback('')
-
-    try {
-      const response = await fetch(FORMSUBMIT_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          name: form.name,
-          email: form.email,
-          message: form.message,
-          _subject: `Portfolio inquiry from ${form.name}`,
-          _template: 'table',
-          _captcha: 'false',
-        }),
-      })
-
-      if (!response.ok) {
-        throw new Error('Submission failed')
-      }
-
-      setStatus('success')
-      setFeedback('Message sent successfully! Thanks for reaching out.')
-      setForm({ name: '', email: '', message: '', honey: '' })
-    } catch {
-      setStatus('error')
-      setFeedback(
-        `Could not send right now. Please email me directly at ${CONTACT_EMAIL}.`
-      )
+  useEffect(() => {
+    if (!sent) return
+    const url = new URL(window.location.href)
+    if (url.searchParams.has('sent')) {
+      url.searchParams.delete('sent')
+      window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`)
     }
-  }
+  }, [sent])
 
   return (
     <footer id="contact" className="w-full py-14 mt-auto scroll-mt-28">
@@ -69,12 +47,22 @@ export default function Footer() {
             </a>
           </div>
 
-          <form className="space-y-5" onSubmit={handleSubmit}>
+          <form
+            action={FORMSUBMIT_ACTION}
+            method="POST"
+            onSubmit={() => {
+              setSent(false)
+              setSubmitting(true)
+            }}
+            className="space-y-5"
+          >
+            <input type="hidden" name="_subject" value="New portfolio inquiry" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_next" value={nextUrl} />
             <input
               type="text"
               name="_honey"
-              value={form.honey}
-              onChange={(e) => setForm({ ...form, honey: e.target.value })}
               className="hidden"
               tabIndex={-1}
               autoComplete="off"
@@ -142,20 +130,18 @@ export default function Footer() {
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <button
                 type="submit"
-                disabled={status === 'submitting'}
+                disabled={submitting}
                 className="vibrant-button w-full rounded-2xl px-7 py-3.5 font-label-caps text-[14px] font-extrabold uppercase tracking-wider text-white transition-all duration-200 disabled:opacity-65 md:w-auto cursor-pointer"
               >
-                {status === 'submitting' ? 'Sending...' : 'Send Message'}
+                {submitting ? 'Sending...' : 'Send Message'}
               </button>
 
-              {feedback && (
+              {sent && (
                 <p
                   role="status"
-                  className={`font-body-md text-[16px] font-bold ${
-                    status === 'error' ? 'text-error' : 'text-primary'
-                  }`}
+                  className="font-body-md text-[16px] font-bold text-primary"
                 >
-                  {feedback}
+                  Message sent successfully! Thanks for reaching out.
                 </p>
               )}
             </div>
