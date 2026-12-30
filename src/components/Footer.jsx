@@ -15,7 +15,7 @@ export default function Footer() {
   const nextUrl =
     typeof window !== 'undefined'
       ? `${window.location.origin}/?sent=1#contact`
-      : 'https://jms-data-analyst.vercel.app/?sent=1#contact'
+      : 'https://josephmensah.vercel.app/?sent=1#contact'
 
   useEffect(() => {
     if (!sent) return

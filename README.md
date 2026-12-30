@@ -2,7 +2,7 @@
 
 Personal portfolio of **Joseph Mensah**, focused on **Computer Networking (CCNA Track)**, **Distributed Systems & Blockchain (Hyperledger Fabric & IPFS)**, **Linux & Security**, **Data Analytics**, and **Software Engineering (Python, Go, SQL, C# / .NET, React)**.
 
-Live on Vercel: [https://jms-data-analyst.vercel.app](https://jms-data-analyst.vercel.app)
+Live on Vercel: [https://josephmensah.vercel.app](https://josephmensah.vercel.app)
 
 ## Features
 
@@ -25,7 +25,7 @@ Live on Vercel: [https://jms-data-analyst.vercel.app](https://jms-data-analyst.v
 
 ```text
 ├── public/
-│   └── favicon.svg
+│   └── favicon.png
 ├── src/
 │   ├── assets/
 │   │   ├── safety.jpg
