@@ -1,34 +1,38 @@
+import safetyImg from '../assets/safety.jpg'
+
+const RESUME_URL = 'https://drive.proton.me/urls/GY9JYYA954#nSz0z3Ip86z4'
+
 const stats = [
-  { value: '5+', label: 'Years Experience' },
-  { value: '30+', label: 'Projects Completed' },
-  { value: '15+', label: 'Tools Mastered' },
-  { value: '98%', label: 'Client Satisfaction' },
+  { value: 'CCNA', label: 'Networking Track' },
+  { value: '8+', label: 'Medium Articles' },
+  { value: '6+', label: 'Core Languages' },
+  { value: 'BSc', label: 'Blockchain Thesis' },
 ]
 
 const expertise = [
   {
-    icon: 'insights',
-    title: 'Predictive Modeling',
+    icon: 'router',
+    title: 'Computer Networking',
     description:
-      'Building and deploying ML models that anticipate business outcomes with precision — from regression to ensemble methods.',
+      'Building and testing multi-router, multi-LAN topologies in Cisco Packet Tracer — static and default routing, VLAN segmentation, VLSM subnetting, SFP fiber expansion, and end-to-end reachability verification.',
   },
   {
-    icon: 'dashboard',
-    title: 'Dashboard Design',
+    icon: 'hub',
+    title: 'Distributed Systems & Blockchain',
     description:
-      'Creating executive-ready, interactive dashboards in Tableau and Power BI that turn complex data into instant clarity.',
+      'Researching and engineering a privacy-preserving digital evidence management system combining Hyperledger Fabric, IPFS forensic storage, and edge devices across multi-organization topologies.',
   },
   {
-    icon: 'bar_chart',
-    title: 'Statistical Analysis',
+    icon: 'terminal',
+    title: 'Linux & Systems Security',
     description:
-      'Applying rigorous statistical methods — A/B testing, hypothesis testing, time-series — to validate decisions with confidence.',
+      'Hands-on Linux administration, Kali Linux file and directory permissions, command-line workflows, OverTheWire Bandit wargames, and foundational security analysis.',
   },
   {
-    icon: 'storage',
-    title: 'Data Engineering',
+    icon: 'analytics',
+    title: 'Data Analytics & Software Dev',
     description:
-      'Designing efficient data pipelines and warehouse schemas that ensure clean, reliable, analysis-ready data.',
+      'Developing applications and analytical pipelines using Python, SQL, Go, C# (.NET), React, Power BI, Pandas, and NumPy — backed by technical documentation and educational writing.',
   },
 ]
 
@@ -38,25 +42,43 @@ export default function AboutPage() {
       <section className="glass-panel mb-section-gap rounded-3xl px-8 py-12 md:px-12 md:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-center">
           <div className="space-y-6 md:col-span-7">
-            <p className="font-label-caps text-label-caps uppercase tracking-widest text-secondary">
+            <p className="font-display text-[20px] md:text-[22px] font-extrabold uppercase tracking-widest text-secondary">
               About Me
             </p>
-            <h1 className="max-w-3xl font-display text-[46px] font-extrabold leading-[1.12] tracking-[-0.02em] text-[#111827] md:text-[52px]">
-              Turning complex datasets into <span className="text-[#008ebf]">strategic assets.</span>
+            <h1 className="max-w-3xl font-display text-[38px] font-extrabold leading-[1.08] tracking-[-0.02em] text-on-surface md:text-[48px]">
+              Computer Networking, <span className="text-primary">Distributed Systems</span> &amp;
+              Applied Tech.
             </h1>
-            <p className="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
-              I am a Senior Data Analyst with over 5 years of experience specializing in predictive
-              modeling, statistical analysis, and interactive dashboard design. My work bridges the
-              gap between raw data and decision-ready business strategy.
+            <p className="font-body-lg text-body-lg font-semibold text-on-surface-variant max-w-2xl">
+              I&apos;m a graduate computer science student and technologist based in Ghana, working
+              at the intersection of computer networking, distributed systems, and blockchain. My
+              thesis focuses on a privacy-preserving digital evidence management system powered by
+              Hyperledger Fabric, IPFS, and edge devices.
             </p>
+            <p className="font-body-md text-body-md font-semibold text-on-surface-variant max-w-2xl">
+              I&apos;m currently pursuing my CCNA — designing and verifying multi-router, multi-LAN
+              labs in Cisco Packet Tracer — while expanding my software engineering and analytics
+              toolkit across Python, Go, SQL, Power BI, React, and C# / .NET.
+            </p>
+            <div className="pt-2">
+              <a
+                href={RESUME_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="vibrant-button inline-flex items-center gap-2 rounded-2xl px-7 py-3.5 font-label-caps text-[14px] font-extrabold uppercase tracking-wider text-white transition-all duration-200"
+              >
+                <span className="material-symbols-outlined text-[18px]">description</span>
+                View Resume (PDF)
+              </a>
+            </div>
           </div>
 
           <div className="flex justify-center md:col-span-5 md:justify-end">
             <div className="relative w-full max-w-100 aspect-4/5 overflow-hidden rounded-[36px] border-4 border-white/80 bg-surface-container-high shadow-level-2">
               <img
-                className="h-full w-full object-cover"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7wB8RmaTCLzt8_WVNJxMvTYFw28qapj8uDPsj6BtMsHNw88IypwEVEW39xqSnOK6HltYCZ123QSWGRnC2j2NojdaGOZT7iL2J4bsDKLHXnt0I8RvVMIBZi14r6Ouw9yLWblq_5qnqXCKo3_e9kiT8PEHmBfmtG4c2hXHSpIP1JdWbgxfTB43eNQcSDw0PmU3lYZffzxlzWEHHBVsP6ITrWFdZVftbKdf56N4_3-N7Wh74gtElSFF4bx6iYalgNVkWdHYb5X9HTKQ"
-                alt="About portrait"
+                className="h-full w-full object-cover object-top"
+                src={safetyImg}
+                alt="Joseph Mensah portrait"
               />
             </div>
           </div>
@@ -69,10 +91,10 @@ export default function AboutPage() {
             key={s.label}
             className="card-hover glass-panel rounded-3xl p-8 text-center"
           >
-            <p className="font-display text-[52px] leading-none vibrant-text mb-3">
+            <p className="font-display text-[44px] font-extrabold leading-none vibrant-text mb-3">
               {s.value}
             </p>
-            <p className="font-label-caps text-label-caps uppercase tracking-widest text-on-surface-variant">
+            <p className="font-label-caps text-label-caps font-extrabold uppercase tracking-widest text-on-surface-variant">
               {s.label}
             </p>
           </div>
@@ -80,11 +102,13 @@ export default function AboutPage() {
       </section>
 
       <section className="mb-section-gap">
-        <div className="mb-8">
-          <h2 className="text-center font-headline-lg text-headline-lg text-on-surface">Areas of Expertise</h2>
-          <p className="mx-auto max-w-2xl text-center font-body-md text-body-md text-on-surface-variant mt-4">
-            From model development to dashboard storytelling, these are the capabilities that help
-            teams move with confidence.
+        <div className="mb-10">
+          <h2 className="text-center font-headline-lg text-headline-lg font-extrabold text-on-surface">
+            Areas of Expertise
+          </h2>
+          <p className="mx-auto max-w-2xl text-center font-body-md text-body-md font-semibold text-on-surface-variant mt-4">
+            From packet-level network troubleshooting to permissioned blockchain architectures and
+            data-driven applications.
           </p>
         </div>
 
@@ -94,14 +118,14 @@ export default function AboutPage() {
               key={item.title}
               className="card-hover glass-panel group flex items-start gap-5 rounded-3xl p-8"
             >
-              <span className="material-symbols-outlined text-primary text-4xl mt-1">
+              <span className="material-symbols-outlined text-primary text-[40px] mt-1">
                 {item.icon}
               </span>
               <div>
-                <h3 className="font-headline-md text-headline-md text-on-surface mb-2 transition-colors duration-200 group-hover:text-primary">
+                <h3 className="font-headline-md text-headline-md font-extrabold text-on-surface mb-2.5 transition-colors duration-200 group-hover:text-primary">
                   {item.title}
                 </h3>
-                <p className="font-body-md text-body-md text-on-surface-variant">
+                <p className="font-body-md text-body-md font-semibold text-on-surface-variant">
                   {item.description}
                 </p>
               </div>

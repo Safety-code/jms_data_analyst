@@ -1,98 +1,140 @@
+import staticRoutingImg from '../assets/previews/static-routing-lab.jpg'
+import vlanSegmentationImg from '../assets/previews/vlan-segmentation-lab.jpg'
+import blockchainIpfsImg from '../assets/previews/blockchain-ipfs.jpg'
+import csharpDotnetImg from '../assets/previews/csharp-dotnet.jpg'
+
 const projects = [
   {
     id: 1,
-    category: 'Machine Learning',
-    title: 'Customer Churn Prediction',
+    category: 'Computer Networking · CCNA Lab',
+    title: 'Hub-and-Spoke Static Routing & Fiber Expansion',
     description:
-      'Developed an end-to-end ML pipeline using XGBoost to predict customer churn with 91% accuracy. Integrated SHAP explainability to give the business team clear, actionable reasons behind each prediction.',
-    tags: ['Python', 'XGBoost', 'SHAP', 'SQL'],
-    link: '#',
+      'Designed a multi-router Cisco Packet Tracer topology linking HQ (Cisco 2911) to two stub warehouse sites. Resolved real-world hardware hurdles including empty HWIC-1GE-SFP cages, GLC-LH-SMD fiber transceivers, stub default routing (0.0.0.0/0), and end-to-end TTL & traceroute verification.',
+    tags: ['Cisco Packet Tracer', 'Cisco 2911', 'Static Routing', 'SFP Fiber'],
+    image: staticRoutingImg,
+    imageAlt: 'Hub-and-spoke Cisco router topology with fiber SFP links',
+    link: 'https://medium.com/@jomens136/static-routing-in-cisco-packet-tracer-lan-isolations-and-stub-sites-d49e7219b7ed',
+    cta: 'Read Lab Walkthrough',
   },
   {
     id: 2,
-    category: 'Business Intelligence',
-    title: 'Sales Performance Dashboard',
+    category: 'Computer Networking · CCNA Lab',
+    title: 'Office VLAN Segmentation & Layer 2 Isolation',
     description:
-      'Built an interactive Power BI dashboard tracking $50M in annual sales across 12 regions. Replaced 14 manual Excel reports with live DAX measures, saving the ops team 8 hours per week.',
-    tags: ['Power BI', 'SQL', 'DAX', 'Azure'],
-    link: '#',
+      'Segmented a 9-workstation Cisco 2960 office switch into isolated broadcast domains for Sales (VLAN 10), IT (VLAN 20), and HR (VLAN 30). Verified intra-VLAN reachability and inter-VLAN isolation using ICMP tests and Packet Tracer Simulation Mode ahead of Router-on-a-Stick.',
+    tags: ['Cisco 2960', 'VLANs', 'Layer 2 Switching', 'Packet Tracer'],
+    image: vlanSegmentationImg,
+    imageAlt: 'Enterprise switch dividing workstations into isolated VLAN 10, 20, and 30 domains',
+    link: 'https://medium.com/@jomens136/segmenting-office-traffic-with-vlans-in-cisco-packet-tracer-step-by-step-lab-layer-2-isolation-f583a2bcee2a',
+    cta: 'Read Lab Walkthrough',
   },
   {
     id: 3,
-    category: 'Data Engineering',
-    title: 'Supply Chain Analytics Pipeline',
+    category: 'Distributed Systems & Blockchain',
+    title: 'Privacy-Preserving Digital Evidence System',
     description:
-      'Designed an Airflow-orchestrated data pipeline processing 2M+ daily transactions on BigQuery. dbt transformations feed a real-time Looker dashboard, reducing stockouts by 35%.',
-    tags: ['Python', 'Airflow', 'BigQuery', 'dbt'],
-    link: '#',
+      'Graduate thesis architecture for decentralized surveillance and forensically sound evidence management. Combines a permissioned Hyperledger Fabric network, IPFS content-addressed storage, and edge nodes for tamper-evident auditability across organizations.',
+    tags: ['Go', 'Hyperledger Fabric', 'IPFS', 'Python'],
+    image: blockchainIpfsImg,
+    imageAlt: 'Hyperledger Fabric blockchain ledger linked to decentralized IPFS storage and edge nodes',
+    link: 'https://github.com/Safety-code/blockchain-privacy-preserving',
+    cta: 'View Repository on GitHub',
   },
   {
     id: 4,
-    category: 'Statistical Analysis',
-    title: 'Marketing Attribution Model',
+    category: 'Software Engineering · In Progress',
+    title: 'C# / .NET TodoManager Architecture',
     description:
-      'Built a Markov-chain multi-touch attribution model for $8M of ad spend across 6 channels, reallocating budget away from last-click bias and improving ROAS by 42%.',
-    tags: ['R', 'Python', 'SQL', 'Tableau'],
-    link: '#',
+      'Hands-on .NET 10 and C# project built with clean separation across Models, Services, and Storage — leveraging immutable records, enums, LINQ, pattern matching, nullable reference safety, and async System.Text.Json persistence on the roadmap toward ASP.NET Core Minimal APIs.',
+    tags: ['C#', '.NET 10', 'LINQ', 'System.Text.Json'],
+    image: csharpDotnetImg,
+    imageAlt: 'Clean C# and .NET layered software architecture with Models, Services, and Storage',
+    link: 'https://github.com/Safety-code',
+    cta: 'Explore GitHub Profile',
   },
 ]
 
 export default function ProjectsPage() {
   return (
     <main className="page-shell pt-32 pb-section-gap grow">
-      <header className="glass-panel mx-auto mb-16 max-w-4xl rounded-3xl px-8 py-12 text-center md:px-12">
+      <header className="glass-panel mx-auto mb-14 max-w-4xl rounded-3xl px-8 py-11 text-center md:px-12">
         <div>
-          <p className="font-label-caps text-[25px] font-extrabold uppercase tracking-[0.19em] text-secondary mb-5">
-            Analytical Projects
+          <p className="font-label-caps text-label-caps font-extrabold uppercase tracking-widest text-secondary mb-4">
+            Networking &amp; Systems Projects
           </p>
-          <h1 className="font-display text-display text-on-surface mb-6">
-            Analytical projects with measurable business impact.
+          <h1 className="font-display text-display font-extrabold text-on-surface mb-5">
+            Hands-on networking labs and distributed systems builds.
           </h1>
-          <p className="mx-auto max-w-3xl font-body-lg text-body-lg text-on-surface-variant">
-            A curated selection of data science and analytics work showing how I transform data
-            into strategy through models, dashboards, and engineering pipelines.
+          <p className="mx-auto max-w-3xl font-body-lg text-body-lg font-semibold text-on-surface-variant">
+            Real-world Cisco topologies, blockchain research, and software engineering projects
+            documented end to end for clarity and reproducibility.
           </p>
         </div>
       </header>
 
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid gap-7 md:grid-cols-2">
         {projects.map((project) => (
           <article
             key={project.id}
-            className="card-hover glass-panel group flex h-full flex-col rounded-3xl p-8 md:p-10"
+            className="card-hover glass-panel group flex h-full flex-col overflow-hidden rounded-3xl"
           >
-            <div className="mb-4">
-              <span className="font-label-caps text-label-caps uppercase tracking-wider text-secondary">
-                {project.category}
-              </span>
-            </div>
-
-            <h2 className="font-headline-md text-headline-md text-on-surface mb-4 transition-colors duration-200 group-hover:text-primary">
-              {project.title}
-            </h2>
-
-            <p className="font-body-md text-body-md text-on-surface-variant mb-8 grow">
-              {project.description}
-            </p>
-
-            <div className="mb-8 flex flex-wrap gap-2">
-              {project.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="chip-vibrant rounded-2xl px-3 py-1 font-data-mono text-data-mono"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-
             <a
               href={project.link}
-              className="mt-auto inline-flex items-center gap-2 font-label-caps text-label-caps text-primary transition-colors duration-200 hover:text-secondary"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block aspect-16/9 w-full overflow-hidden border-b border-white/70 bg-surface-container-low"
             >
-              View Case Study
-              <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+              <img
+                src={project.image}
+                alt={project.imageAlt}
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
             </a>
+
+            <div className="flex grow flex-col p-7 md:p-8">
+              <div className="mb-3">
+                <span className="font-label-caps text-label-caps font-extrabold uppercase tracking-wider text-secondary">
+                  {project.category}
+                </span>
+              </div>
+
+              <h2 className="font-headline-md text-headline-md font-extrabold text-on-surface mb-3 transition-colors duration-200 group-hover:text-primary">
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:underline decoration-2 underline-offset-4"
+                >
+                  {project.title}
+                </a>
+              </h2>
+
+              <p className="font-body-md text-body-md font-semibold text-on-surface-variant mb-6 grow">
+                {project.description}
+              </p>
+
+              <div className="mb-6 flex flex-wrap gap-2">
+                {project.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="chip-vibrant rounded-2xl px-3 py-1 font-data-mono text-data-mono font-bold"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-auto inline-flex items-center gap-2 font-label-caps text-[14px] font-extrabold uppercase tracking-wider text-primary transition-colors duration-200 hover:text-secondary"
+              >
+                {project.cta}
+                <span className="material-symbols-outlined text-[18px]">open_in_new</span>
+              </a>
+            </div>
           </article>
         ))}
       </div>
